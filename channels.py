@@ -18,11 +18,11 @@ CATEGORIES = [
     {
         "title": "📺 Главные эфирные",
         "channels": [
-            {"name": "Первый канал",        "patterns": [r"^Первый канал"],                "prefer": "1080"},
-            {"name": "Россия 1",            "patterns": [r"^Россия 1(?! HD)(?! \(\+)"],    "prefer": "1080"},
-            {"name": "НТВ",                 "patterns": [r"^NTV HD", r"^НТВ \("],          "prefer": "1080"},
-            {"name": "Пятый канал",         "patterns": [r"^Пятый Канал"],                 "prefer": "540"},
-            {"name": "ТВ Центр",            "patterns": [r"^ТВ Центр International", r"^ТВ Центр(?! International)"], "prefer": "720"},
+            {"name": "Первый канал",        "patterns": [r"^Первый канал", r"^Channel One(?: \(\d{3,4}[ip]?\))?$"], "prefer": "1080"},
+            {"name": "Россия 1",            "patterns": [r"^Россия 1(?! HD)(?! \(\+)", r"^Russia-1(?: (?:HD|SD))?(?: \(\d{3,4}[ip]?\))?$"], "prefer": "1080"},
+            {"name": "НТВ",                 "patterns": [r"^NTV HD", r"^NTV(?: SD)?(?: \(\d{3,4}[ip]?\))?$", r"^НТВ \("], "prefer": "1080"},
+            {"name": "Пятый канал",         "patterns": [r"^Пятый Канал", r"^Channel 5(?: \(\d{3,4}[ip]?\))?$"], "prefer": "540"},
+            {"name": "ТВ Центр",            "patterns": [r"^TV Centr(?: SD)?(?: \(\d{3,4}[ip]?\))?$", r"^ТВ Центр International", r"^ТВ Центр(?! International)"], "prefer": "720"},
             # РЕН ТВ / ОТР удалены: оба варианта (HD и SD) в iptv-org
             # не отвечают, в smolnp тоже мёртвы. Если когда-нибудь
             # источник обновит — вернутся через GitHub Actions.

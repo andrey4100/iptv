@@ -11,9 +11,8 @@
      по `prefer` (1080 > 720 > 576 > 540 > 450 > 360).
   4. Пересобирает в плейлист с нашими категориями и эмодзи.
   5. Прописывает источник EPG (программа передач) в шапку.
-  6. Сохраняет два файла:
-       playlist.m3u       — основная копия в корне репы
-       usb/playlist.m3u   — копия в папке, готовой для флешки
+  6. Сохраняет основной плейлист и список хостов для обхода геоблокировок.
+     USB-копию не изменяет.
 
 Запуск:  python3 build.py
 """
@@ -48,7 +47,6 @@ SOURCE_URLS = [
 ]
 EPG_URL = "https://iptvx.one/EPG"
 OUT_MAIN = ROOT / "playlist.m3u"
-OUT_USB = ROOT / "usb" / "playlist.m3u"
 OUT_HOSTS = ROOT / "bypass-hosts.txt"
 
 QUALITY_ORDER = ["1080", "720", "576", "540", "480", "450", "360", "240", ""]
@@ -206,10 +204,7 @@ def extract_hosts(content: str) -> list[str]:
 
 def write_outputs(content: str) -> None:
     OUT_MAIN.write_text(content, encoding="utf-8")
-    OUT_USB.parent.mkdir(parents=True, exist_ok=True)
-    OUT_USB.write_text(content, encoding="utf-8")
     print(f"✓ записано: {OUT_MAIN.relative_to(ROOT)}")
-    print(f"✓ записано: {OUT_USB.relative_to(ROOT)}")
 
     hosts = extract_hosts(content)
     OUT_HOSTS.write_text("\n".join(hosts) + "\n", encoding="utf-8")

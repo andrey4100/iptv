@@ -15,7 +15,7 @@ python3 build.py
 USB_DEST="${1:-}"
 if [[ -z "$USB_DEST" ]]; then
     echo
-    echo "✓ Готово. playlist.m3u лежит в текущей папке и в usb/."
+    echo "✓ Готово. playlist.m3u обновлён в корне репозитория."
     echo
     echo "Полезные команды:"
     echo "  python3 check.py            — проверить какие потоки сейчас работают"
@@ -36,7 +36,7 @@ echo "═══ 2/2  Копирование на флешку: $USB_DEST ══�
 TARGET="$USB_DEST/IPTV"
 mkdir -p "$TARGET"
 
-cp -v usb/playlist.m3u "$TARGET/"
+cp -v playlist.m3u "$TARGET/"
 cp -v usb/INSTALL.txt "$TARGET/" 2>/dev/null || true
 
 if [[ -f StreamVault.apk ]]; then
