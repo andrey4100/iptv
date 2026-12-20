@@ -99,6 +99,23 @@ def parse(playlist: str) -> list[Channel]:
     return channels
 
 
+def print_target_diagnostics(catalog: list[Channel]) -> None:
+    """Показать исходные названия, похожие на два отсутствующих канала."""
+    checks = {
+        "Первый канал": re.compile(r"перв|channel\s*one|1tv", re.IGNORECASE),
+        "Пятый канал": re.compile(r"пят|channel\s*5|fifth", re.IGNORECASE),
+    }
+    print("\n🔎 диагностика названий для отсутствующих эфирных каналов:")
+    for target, rx in checks.items():
+        found = sorted({c.name for c in catalog if rx.search(c.name)})
+        print(f"  {target}:")
+        if found:
+            for name in found:
+                print(f"    • {name}")
+        else:
+            print("    — похожих названий в загруженных источниках нет")
+
+
 def quality_score(name: str, prefer: str) -> int:
     """Чем меньше — тем лучше. Прямое совпадение с prefer — 0."""
     m = re.search(r"\((\d{3,4})[ip]?\)", name)
@@ -222,6 +239,8 @@ def main() -> int:
     if not catalog:
         print("✗ источник пустой", file=sys.stderr)
         return 1
+
+    print_target_diagnostics(catalog)
 
     content, missing = build_playlist(catalog)
     write_outputs(content)
