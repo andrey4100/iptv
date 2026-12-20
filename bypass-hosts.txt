@@ -14,6 +14,7 @@ a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com
 amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv
 amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv
 amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv
+amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv
 amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv
 amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv
 amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv
@@ -30,6 +31,7 @@ d1mgh147xpmgs8.cloudfront.net
 d1si3n1st4nkgb.cloudfront.net
 d2ah48mnofquik.cloudfront.net
 d39g1vxj2ef6in.cloudfront.net
+d3b6q2ou5kp8ke.cloudfront.net
 dash4.antik.sk
 donmedia.bonus-tv.ru
 dzkyvlfyge.erbvr.com
@@ -37,6 +39,8 @@ edge01.cdn.omxx.net
 flussonic.linkintel.ru
 freem3u.xyz
 fs.uplink.kz
+hls.mirtv.cdnvideo.ru
+hlspackager.akamaized.net
 jmp2.uk
 lds-timeline-rakuten.amagi.tv
 linear-796.frequency.stream
@@ -49,6 +53,7 @@ mumbai-edge.smartplaytv.in
 protokolldns.xyz
 r.eu.cdn-redge.media
 rt-doc.rttv.com
+russian-liveali.cgtn.com
 sdn-global-live-streaming-packager-cache.3qsdn.com
 stream.russian-tv.com
 stream8.cinerama.uz
