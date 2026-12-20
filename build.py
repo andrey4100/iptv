@@ -216,6 +216,63 @@ def patch_attrs(attrs: str, group: str, display: str) -> str:
     return attrs.strip()
 
 
+def find_metadata_channel(spec: dict, pool: list[Channel]) -> Channel | None:
+    """Найти запись источника только для метаданных прямого пользовательского потока.
+
+    URL пользовательского канала не заменяется: из совпадения берём только
+    tvg-id и tvg-logo, чтобы автоматически подтягивать EPG и обложку там,
+    где соответствующий канал уже есть в открытом каталоге.
+    """
+    aliases = {
+        "Первый канал": ["Channel One (Russia)", "Channel One"],
+        "Россия 1": ["Russia-1", "Russia 1"],
+        "НТВ": ["NTV"],
+        "СТС": ["STS"],
+        "ТНТ": ["TNT"],
+        "Домашний": ["Domashniy"],
+        "Пятый канал": ["Channel 5 (Russia)", "Channel 5"],
+        "ТВ-3": ["TV-3"],
+        "Пятница!": ["Pyatnitsa!"],
+        "Россия К": ["Russia-K", "Russia K"],
+        "Россия 24": ["Russia-24", "Russia 24"],
+        "Звезда": ["Zvezda"],
+        "Муз-ТВ": ["Muz-TV", "Muz TV"],
+        "ОТР": ["OTR"],
+        "ТВ ЦЕНТР - Москва": ["TV Centr", "TV Center"],
+        "РБК": ["RBK"],
+        "Мир 24": ["Mir 24"],
+        "Суббота!": ["Subbota!"],
+        "ТНТ4": ["TNT4"],
+        "Авто Плюс": ["Auto Plus"],
+        "Наука": ["Nauka"],
+        "История": ["Istoriya"],
+        "365 дней ТВ": ["365 Days TV"],
+        "Доктор": ["Doctor"],
+        "Т24": ["T24"],
+        "Охотник и рыболов": ["Okhota i rybalka"],
+        "Моя Планета": ["Moya Planeta"],
+        "Поехали!": ["Poehali!"],
+        "Мужское кино": ["Muzhskoe kino"],
+        "TV1000": ["viju TV1000", "TV1000"],
+        "viju TV1000 Action HD": ["TV1000 Action", "viju TV1000 Action"],
+        "viju TV1000 Русское HD": ["viju TV1000 russkoe", "TV1000 Русское"],
+        "Матч ТВ": ["Match TV", "Match! TV"],
+        "Матч! Арена": ["Match! Arena", "Match Arena"],
+        "Матч! Игра": ["Match! Igra", "Match Igra"],
+        "Матч! Боец": ["Match! Boets", "Match Boets"],
+        "Матч! Премьер": ["Match! Premier", "Match Premier"],
+        "КХЛ": ["KHL"],
+        "NHL": ["NHL"],
+        "Eurosport 1": ["Eurosport 1"],
+    }
+    wanted = {normalize_diag_text(spec.get("name", ""))}
+    wanted.update(normalize_diag_text(x) for x in aliases.get(spec.get("name", ""), []))
+    for channel in pool:
+        if normalize_diag_text(channel.name) in wanted:
+            return channel
+    return None
+
+
 def build_playlist(catalog: list[Channel]) -> tuple[str, list[tuple[str, str]]]:
     lines = [f'#EXTM3U url-tvg="{EPG_URL}" x-tvg-url="{EPG_URL}"']
     missing: list[tuple[str, str]] = []  # (категория, имя)
@@ -228,13 +285,22 @@ def build_playlist(catalog: list[Channel]) -> tuple[str, list[tuple[str, str]]]:
             # или других сторонних источниках. Логотип можно задать через
             # spec["logo"], user-agent — через spec["ua"].
             if spec.get("url"):
-                logo = spec.get("logo", "")
+                metadata = find_metadata_channel(spec, catalog)
+                metadata_logo = re.search(r'tvg-logo="([^"]+)"', metadata.attrs, re.IGNORECASE) if metadata else None
+                metadata_id = re.search(r'tvg-id="([^"]+)"', metadata.attrs, re.IGNORECASE) if metadata else None
+                logo = spec.get("logo", "") or (metadata_logo.group(1) if metadata_logo else "")
                 ua = spec.get("ua", "")
                 attrs = f'tvg-name="{spec["name"]}"'
+                tvg_id = spec.get("tvg_id", "") or (metadata_id.group(1) if metadata_id else "")
+                if tvg_id:
+                    attrs += f' tvg-id="{tvg_id}"'
                 if logo:
                     attrs += f' tvg-logo="{logo}"'
                 if ua:
                     attrs += f' http-user-agent="{ua}"'
+                extra_attrs = spec.get("extra_attrs", "")
+                if extra_attrs:
+                    attrs += f' {extra_attrs}'
                 attrs += f' group-title="{cat["title"]}"'
                 lines.append(f"#EXTINF:-1 {attrs},{spec['name']}")
                 lines.append(spec["url"])
