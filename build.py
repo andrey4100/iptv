@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import re
 import sys
+import difflib
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -99,21 +100,77 @@ def parse(playlist: str) -> list[Channel]:
     return channels
 
 
-def print_target_diagnostics(catalog: list[Channel]) -> None:
-    """Показать исходные названия, похожие на два отсутствующих канала."""
-    checks = {
-        "Первый канал": re.compile(r"перв|channel\s*one|1tv", re.IGNORECASE),
-        "Пятый канал": re.compile(r"пят|channel\s*5|fifth", re.IGNORECASE),
+def normalize_diag_text(value: str) -> str:
+    """Нормализовать название для диагностического сравнения."""
+    value = value.lower().replace("ё", "е")
+    value = re.sub(r"\(\d{3,4}[ip]?\)", " ", value)
+    value = re.sub(r"[^a-zа-я0-9]+", " ", value)
+    return " ".join(value.split())
+
+
+def print_missing_diagnostics(catalog: list[Channel], missing: list[tuple[str, str]]) -> None:
+    """Для каждого ненайденного канала показать возможные совпадения в источниках.
+
+    Функция только читает каталог и печатает подсказки. Она не меняет
+    правила поиска, список каналов или итоговый плейлист.
+    """
+    specs = {
+        (cat["title"], spec["name"]): spec
+        for cat in CATEGORIES
+        for spec in cat["channels"]
     }
-    print("\n🔎 диагностика названий для отсутствующих эфирных каналов:")
-    for target, rx in checks.items():
-        found = sorted({c.name for c in catalog if rx.search(c.name)})
-        print(f"  {target}:")
-        if found:
-            for name in found:
-                print(f"    • {name}")
-        else:
-            print("    — похожих названий в загруженных источниках нет")
+    print("\n🔎 общая диагностика всех ненайденных каналов:")
+    print(f"  проверяется целей: {len(missing)}")
+
+    for category, target in missing:
+        spec = specs.get((category, target), {})
+        target_norm = normalize_diag_text(target)
+        target_tokens = [t for t in target_norm.split() if len(t) >= 3]
+        # Короткие аббревиатуры (РБК, TNT, FX) проверяем только как отдельные слова.
+        short_tokens = [t for t in target_norm.split() if len(t) <= 3 and t.isalnum()]
+        patterns = []
+        for pattern in spec.get("patterns", []):
+            try:
+                patterns.append(re.compile(pattern, re.IGNORECASE))
+            except re.error:
+                pass
+
+        ranked = []
+        for channel in catalog:
+            name_norm = normalize_diag_text(channel.name)
+            searchable = normalize_diag_text(channel.name + " " + channel.attrs)
+            tokens_hit = sum(1 for token in target_tokens if token in searchable)
+            short_hit = sum(1 for token in short_tokens
+                            if re.search(r"(?<![a-zа-я0-9])" + re.escape(token) + r"(?![a-zа-я0-9])", searchable))
+            pattern_hit = any(rx.search(channel.name) or rx.search(channel.attrs) for rx in patterns)
+            ratio = difflib.SequenceMatcher(None, target_norm, name_norm).ratio() if target_norm and name_norm else 0.0
+            # Для коротких/общих названий не допускаем случайные совпадения по частям слов.
+            if pattern_hit or tokens_hit or short_hit or ratio >= 0.48:
+                score = (100 if pattern_hit else 0) + tokens_hit * 12 + short_hit * 15 + ratio * 20
+                host = urllib.parse.urlparse(channel.url).hostname or ""
+                tvg_id = re.search(r'tvg-id="([^"]+)"', channel.attrs, re.IGNORECASE)
+                ranked.append((score, channel.name, tvg_id.group(1) if tvg_id else "", host))
+
+        # Удаляем дубли по исходному имени, оставляя лучший результат.
+        best = {}
+        for item in ranked:
+            key = item[1]
+            if key not in best or item[0] > best[key][0]:
+                best[key] = item
+        candidates = sorted(best.values(), key=lambda x: (-x[0], x[1]))[:10]
+
+        print(f"\n  {category} → {target}:")
+        if not candidates:
+            print("    — похожих записей в загруженных источниках не обнаружено")
+            continue
+        for score, name, tvg_id, host in candidates:
+            details = []
+            if tvg_id:
+                details.append(f"tvg-id={tvg_id}")
+            if host:
+                details.append(f"host={host}")
+            suffix = f" [{'; '.join(details)}]" if details else ""
+            print(f"    • {name}{suffix}")
 
 
 def quality_score(name: str, prefer: str) -> int:
@@ -240,9 +297,8 @@ def main() -> int:
         print("✗ источник пустой", file=sys.stderr)
         return 1
 
-    print_target_diagnostics(catalog)
-
     content, missing = build_playlist(catalog)
+    print_missing_diagnostics(catalog, missing)
     write_outputs(content)
 
     if missing:
