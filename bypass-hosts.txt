@@ -4,6 +4,7 @@
 185.23.80.23
 23.237.104.106
 31.148.48.15
+31.148.5.241
 45.145.32.13
 46.32.176.50
 85.237.89.160
@@ -32,6 +33,7 @@ d39g1vxj2ef6in.cloudfront.net
 dash4.antik.sk
 donmedia.bonus-tv.ru
 dzkyvlfyge.erbvr.com
+edge01.cdn.omxx.net
 flussonic.linkintel.ru
 freem3u.xyz
 fs.uplink.kz
@@ -44,6 +46,7 @@ lotus.stingray.com
 m3u8-byte.alwaysdata.net
 moviesphereuk-samsunguk.amagi.tv
 mumbai-edge.smartplaytv.in
+protokolldns.xyz
 r.eu.cdn-redge.media
 rt-doc.rttv.com
 sdn-global-live-streaming-packager-cache.3qsdn.com
