@@ -32,10 +32,10 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if [[ -n "$(git status --porcelain playlist.m3u usb/playlist.m3u bypass-hosts.txt)" ]]; then
+          if [[ -n "$(git status --porcelain playlist.m3u bypass-hosts.txt)" ]]; then
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add playlist.m3u usb/playlist.m3u bypass-hosts.txt
+            git add playlist.m3u bypass-hosts.txt
             git commit -m "playlist: автообновление $(date -u +%Y-%m-%d)"
             git push
           else
