@@ -34,7 +34,7 @@ CATEGORIES = [
         "channels": [
             {"name": "Россия 24",           "patterns": [r"^Россия 24"],                   "prefer": "1080"},
             {"name": "РБК",                 "patterns": [r"^РБК"],                         "prefer": "576"},
-            {"name": "Мир 24",              "patterns": [r"^Мир 24"],                      "prefer": "1080"},
+            {"name": "Мир 24",              "patterns": [r"^Мир 24", r"^Mir 24"],                      "prefer": "1080"},
             {"name": "Мир",                 "patterns": [r"^Мир \(1080"],                  "prefer": "1080"},
             {"name": "360° Новости",        "patterns": [r"^360° Новости"],                "prefer": "1080"},
             {"name": "360°",                "patterns": [r"^360° \("],                     "prefer": "1080"},
@@ -53,7 +53,7 @@ CATEGORIES = [
         # русскоязычные международные каналы в открытом доступе.
         "title": "🌍 Международные новости",
         "channels": [
-            {"name": "CGTN Русский",        "patterns": [r"^CGTN Русский"],                "prefer": "1080"},
+            {"name": "CGTN Русский",        "patterns": [r"^CGTN Русский", r"^CGTN Russian"],                "prefer": "1080"},
             {"name": "Беларусь 24",         "patterns": [r"^Беларусь 24"],                 "prefer": "1080"},
             # Беларусь 2 удалён: сервер закрывает соединение во время
             # ответа (исчерпан где-то у источника). Беларусь 24 жива.
@@ -66,9 +66,9 @@ CATEGORIES = [
             {"name": "TV BRICS Russian",    "patterns": [r"^TV BRICS Russian"],            "prefer": "1080"},
             {"name": "Euronews English",    "patterns": [r"^Euronews English HD"],         "prefer": ""},
             {"name": "TRT World",           "patterns": [r"^TRT World"],                   "prefer": "1080"},
-            {"name": "Reuters",             "patterns": [r"^Reuters \(1080"],              "prefer": "1080"},
-            {"name": "i24NEWS English",     "patterns": [r"^i24NEWS English USA"],         "prefer": "1080"},
-            {"name": "ABC News",            "patterns": [r"^ABC News \(720"],              "prefer": "720"},
+            {"name": "Reuters",             "patterns": [r"^Reuters \(1080", r"^Reuters TV"],              "prefer": "1080"},
+            {"name": "i24NEWS English",     "patterns": [r"^i24NEWS English USA", r"^i24NEWS English World"],         "prefer": "1080"},
+            {"name": "ABC News",            "patterns": [r"^ABC News \(720", r"^ABC News Live"],              "prefer": "720"},
             {"name": "CBS News",            "patterns": [r"^CBS News 24/7"],               "prefer": "720"},
         ],
     },
@@ -80,8 +80,8 @@ CATEGORIES = [
             {"name": "ТНТ",                 "patterns": [r"^ТНТ \("],                      "prefer": "576"},
             {"name": "ТНТ4",                "patterns": [r"^ТНТ4"],                        "prefer": "576"},
             {"name": "Пятница!",            "patterns": [r"^Пятница! International", r"^Пятница! \("], "prefer": "576"},
-            {"name": "ТВ-3",                "patterns": [r"^ТВ-3"],                        "prefer": "540"},
-            {"name": "Домашний",            "patterns": [r"^Домашний International", r"^Домашний \("], "prefer": "720"},
+            {"name": "ТВ-3",                "patterns": [r"^ТВ-3", r"^TV-3"],                        "prefer": "540"},
+            {"name": "Домашний",            "patterns": [r"^Домашний International", r"^Домашний \(", r"^Domashniy"], "prefer": "720"},
             {"name": "2x2",                 "patterns": [r"^2x2 \("],                      "prefer": "576"},
             {"name": "Че!",                 "patterns": [r"^Че! \("],                      "prefer": "576"},
             {"name": "Поехали!",            "patterns": [r"^Поехали!"],                    "prefer": "1080"},
@@ -206,7 +206,7 @@ CATEGORIES = [
             {"name": "Fox Sports 1",        "patterns": [r"^Fox Sports 1"],                "prefer": "1080"},
             # Premier Sports 1/2 удалены: UK-only, 403.
             {"name": "DAZN Combat",         "patterns": [r"^DAZN Combat"],                 "prefer": "1080"},
-            {"name": "ESPN8 The Ocho",      "patterns": [r"^ESPN8 The Ocho"],              "prefer": "1080"},
+            {"name": "ESPN8 The Ocho",      "patterns": [r"^ESPN8 The Ocho", r"^ESPN8: The Ocho"],              "prefer": "1080"},
         ],
     },
     # ──────────────────────────────────────────────────────────────────
@@ -278,7 +278,7 @@ CATEGORIES = [
             # viju Nature / History удалены: facecast.io хост лежит.
             {"name": "RT Documentary",      "patterns": [r"^RT Documentary"],              "prefer": "1080"},
             {"name": "Terra HD",            "patterns": [r"^Terra HD"],                    "prefer": "720"},
-            {"name": "365 Дней",            "patterns": [r"^365 Дней"],                    "prefer": "576"},
+            {"name": "365 Дней",            "patterns": [r"^365 Дней", r"^365 days TV"],                    "prefer": "576"},
             {"name": "Живая Планета",       "patterns": [r"^Живая Планета"],               "prefer": "576"},
             {"name": "Театр",               "patterns": [r"^Театр"],                       "prefer": "576"},
             # Смотрим 100% Факты удалён по той же причине (smotrim 403).
@@ -330,9 +330,9 @@ CATEGORIES = [
             {"name": "Телекафе",            "patterns": [r"^Телекафе"],                    "prefer": "720"},
             {"name": "FoodTime",            "patterns": [r"^FoodTime"],                    "prefer": "1080"},
             {"name": "Доктор",              "patterns": [r"^Доктор \("],                   "prefer": "1080"},
-            {"name": "ЖИВИ!",               "patterns": [r"^ЖИВИ!"],                       "prefer": "1080"},
+            {"name": "ЖИВИ!",               "patterns": [r"^ЖИВИ!", r"^Zhivi!"],                       "prefer": "1080"},
             {"name": "Здоровое ТВ",         "patterns": [r"^Здоровое ТВ"],                 "prefer": "576"},
-            {"name": "FASHION & LIFESTYLE", "patterns": [r"^FASHION & LIFESTYLE"],         "prefer": "1080"},
+            {"name": "FASHION & LIFESTYLE", "patterns": [r"^FASHION & LIFESTYLE", r"^Fashion&LifeStyle"],         "prefer": "1080"},
             # Усадьба: iptv-org мёртв. URL из smolnp.
             {"name": "Усадьба", "patterns": [],
              "url": "https://stream8.cinerama.uz/1427/tracks-v1a1/mono.m3u8"},
