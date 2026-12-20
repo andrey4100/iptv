@@ -3,13 +3,11 @@
 Сборщик кастомного русского IPTV плейлиста.
 
 Что делает:
-  1. Скачивает свежий ru.m3u из iptv-org/iptv (это «верхнеуровневый» каталог
-     открытых ссылок на российские каналы — обновляется самим сообществом
-     несколько раз в неделю).
-  2. Парсит его, фильтрует по белому списку из channels.py.
-  3. При нескольких кандидатах на один канал выбирает самый качественный
-     по `prefer` (1080 > 720 > 576 > 540 > 450 > 360).
-  4. Пересобирает в плейлист с нашими категориями и эмодзи.
+  1. Скачивает каталоги iptv-org для поиска метаданных (логотипов и tvg-id).
+  2. Берёт список категорий и каналов только из channels.py.
+  3. Для пользовательских прямых ссылок сохраняет URL без автоматической
+     замены и не удаляет канал из-за временной недоступности потока.
+  4. При наличии совпадения дополняет запись логотипом и tvg-id из каталога.
   5. Прописывает источник EPG (программа передач) в шапку.
   6. Сохраняет основной плейлист и список хостов для обхода геоблокировок.
      USB-копию не изменяет.
@@ -31,12 +29,10 @@ from channels import CATEGORIES, BLOCKLIST_PATTERNS
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_URLS = [
-    # основной — все российские каналы
+    # Каталоги используются только как справочник метаданных (tvg-id и лого).
+    # В итоговый плейлист попадают исключительно каналы из channels.py.
     "https://iptv-org.github.io/iptv/countries/ru.m3u",
-    # глобальные категории — для премиум-брендов, которых в ru.m3u нет
-    # (Cinema, Paramount, BBC Earth, Nat Geo Wild, Stingray, Disney,
-    # Nickelodeon, Fox Sports, Premier Sports, BBC News, Al Jazeera,
-    # Беларусь 24, CGTN Русский и т.п.).
+    # Дополнительные каталоги расширяют поиск логотипов и EPG-идентификаторов.
     "https://iptv-org.github.io/iptv/categories/religious.m3u",
     "https://iptv-org.github.io/iptv/categories/movies.m3u",
     "https://iptv-org.github.io/iptv/categories/news.m3u",
@@ -264,6 +260,22 @@ def find_metadata_channel(spec: dict, pool: list[Channel]) -> Channel | None:
         "КХЛ": ["KHL"],
         "NHL": ["NHL"],
         "Eurosport 1": ["Eurosport 1"],
+        "GB News": ["GB News"],
+        "Sky News": ["Sky News"],
+        "Sky News Australia": ["Sky News Australia"],
+        "Bloomberg Television": ["Bloomberg Television", "Bloomberg"],
+        "CBS News": ["CBS News 24/7", "CBS News"],
+        "ABC News": ["ABC News", "ABC News Australia"],
+        "BBC Earth": ["BBC Earth"],
+        "History Hit": ["History Hit"],
+        "History Asia": ["History Asia"],
+        "Top Gear": ["Top Gear"],
+        "Adventure Earth": ["Adventure Earth"],
+        "Backstage": ["Backstage"],
+        "Autentic History": ["Autentic History"],
+        "Bloomberg Originals": ["Bloomberg Originals"],
+        "BritBox Mysteries": ["BritBox Mysteries"],
+        "CGTN Documentary": ["CGTN Documentary"],
     }
     wanted = {normalize_diag_text(spec.get("name", ""))}
     wanted.update(normalize_diag_text(x) for x in aliases.get(spec.get("name", ""), []))
