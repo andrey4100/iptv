@@ -1,4 +1,3 @@
-111.88.7.92
 176.118.197.101
 178.134.1.158
 183.giatvcdn.com
@@ -25,6 +24,7 @@ cdn-evacoder-tv.facecast.io
 cdn-uw2-prod.tsv2.amagi.tv
 cdn.bestream.io
 cdn4.skygo.mn
+chunk.tvnow247.today
 d1mgh147xpmgs8.cloudfront.net
 d1si3n1st4nkgb.cloudfront.net
 d2ah48mnofquik.cloudfront.net
