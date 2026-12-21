@@ -7,8 +7,8 @@ https://live-gtrk.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
 https://zabava-htlive.cdn.ngenix.net/hls/CH_NTV/variant.m3u8
 #EXTINF:-1 tvg-name="СТС" tvg-id="STS.ru@SD" tvg-logo="https://i.imgur.com/ilUzAeb.png" group-title="📡 Федеральные",СТС
 https://zabava-htlive.cdn.ngenix.net/hls/CH_STS/variant.m3u8
-#EXTINF:-1 tvg-name="ТНТ" group-title="📡 Федеральные",ТНТ
-https://streaming.thestream.cyou/live/38-req_offset_28000000-req_window_0k_v5.m3u8
+#EXTINF:-1 tvg-name="ТНТ (540p) [Geo-blocked]" tvg-id="TNT.ru@SD" group-title="📡 Федеральные",ТНТ (540p) [Geo-blocked]
+https://zabava-htlive.cdn.ngenix.net/hls/CH_TNT/variant.m3u8
 #EXTINF:-1 tvg-name="Домашний" tvg-id="Domashniy.ru@SD" tvg-logo="https://i.imgur.com/WaLwOyt.jpeg" group-title="📡 Федеральные",Домашний
 https://zabava-htlive.cdn.ngenix.net/hls/CH_DOMASHNIY/variant.m3u8
 #EXTINF:-1 tvg-name="РЕН ТВ" group-title="📡 Федеральные",РЕН ТВ
@@ -59,16 +59,14 @@ https://ctv.dc.beltelecom.by/ctv/ctv.stream/playlist.m3u8
 https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-04-srt.smil/playlist.m3u8
 #EXTINF:-1 tvg-name="Соловьев Live" group-title="🎭 Развлекательные",Соловьев Live
 https://stream.smotrim.ru/hls2/solovievlive/playlist_3.m3u8
+#EXTINF:-1 tvg-name="TV BRICS Russian" tvg-id="TVBRICSRussian.ru@SD" tvg-logo="https://i.imgur.com/vLpm8tN.png" tvg-name="TV BRICS Russian" group-title="🎭 Развлекательные",TV BRICS Russian
+http://185.23.80.23:8080/TVBRICS/index.m3u8
 #EXTINF:-1 tvg-name="RT Documentary Russian (1080p)" tvg-id="RTDocumentary.ru@Russian" tvg-logo="https://i.imgur.com/aeu5zIC.png" group-title="🎓 Документальные",RT Documentary Russian (1080p)
 https://rt-doc.rttv.com/dvr/rtdru/playlist.m3u8
 #EXTINF:-1 tvg-name="Smotrim 100% Fakty (1080p)" tvg-id="Smotrim100Fakty.ru@SD" tvg-logo="https://i.imgur.com/dB3cJzO.png" group-title="🎓 Документальные",Smotrim 100% Fakty (1080p)
 https://stream.smotrim.ru/hls2/fasttv06/playlist_3.m3u8
-#EXTINF:-1 tvg-name="Russia-K +7 (1080p)" tvg-id="RussiaK.ru@Plus7" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png" group-title="🎓 Документальные",Russia-K +7 (1080p)
-https://stream.smotrim.ru/hls2/russia_k_dubl3/playlist_5.m3u8
 #EXTINF:-1 tvg-name="Russia-K HD (1080p)" tvg-id="RussiaK.ru@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png" group-title="🎓 Документальные",Russia-K HD (1080p)
 https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
-#EXTINF:-1 tvg-name="Russia-K +2 (1080p)" tvg-id="RussiaK.ru@Plus2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png" group-title="🎓 Документальные",Russia-K +2 (1080p)
-https://stream.smotrim.ru/hls2/russia_k_dubl1/playlist_5.m3u8
 #EXTINF:-1 tvg-name="Nasha Tema (1080p)" tvg-id="NashaTema.ru@SD" tvg-logo="https://i.imgur.com/67ZVDKW.png" group-title="🎓 Документальные",Nasha Tema (1080p)
 https://fonbet.mediacdn.ru/live/nashatema/playlist.m3u8
 #EXTINF:-1 tvg-name="Ministerstvo idey (1080p)" tvg-id="Ministerstvoidey.ru@SD" tvg-logo="https://minidey.ru/media/images/minidey_banner.png" group-title="🎓 Документальные",Ministerstvo idey (1080p)
@@ -127,7 +125,7 @@ https://live.uspeh.my/8119/video.m3u8?token=JNbLLwxquHVfzGHP&type=ott
 https://live.uspeh.my/9222/video.m3u8?token=JNbLLwxquHVfzGHP&type=ott
 #EXTINF:-1 tvg-name="STAR CINEMA HD" group-title="💎 Кино Премиум",STAR CINEMA HD
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=4158
-#EXTINF:-1 tvg-name="КИНО 1 INTERNATIONAL" group-title="📼 Кино Обычные",КИНО 1 INTERNATIONAL
+#EXTINF:-1 tvg-name="КИНО 1 INTERNATIONAL" group-title="💎 Кино Премиум",КИНО 1 INTERNATIONAL
 https://kino-1.catcast.tv/content/38617/index.m3u8
 #EXTINF:-1 tvg-name="Кинокомедия" group-title="📼 Кино Обычные",Кинокомедия
 https://flussonic.mkpnet.ru/tv-937f4570528e773b/video.m3u8
@@ -177,8 +175,6 @@ https://live.uspeh.my/8019/video.m3u8?token=JNbLLwxquHVfzGHP
 https://live.uspeh.my/8027/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-name="Eurosport 1" tvg-id="Eurosport1.fr@France" tvg-logo="https://i.imgur.com/olQJgm7.png" group-title="🏆 Спорт Общее",Eurosport 1
 https://live.uspeh.my/8013/video.m3u8?token=JNbLLwxquHVfzGHP
-#EXTINF:-1 tvg-name="КХЛ" tvg-id="KHL.ru@SD" tvg-logo="https://i.imgur.com/RgdHdOV.png" tvg-name="КХЛ" group-title="🏒 Спорт Хоккей",КХЛ
-http://31.148.48.15:80/KHL_TV/index.m3u8
 #EXTINF:-1 tvg-name="Хоккей ТВ HD" group-title="🏒 Спорт Хоккей",Хоккей ТВ HD
 https://live.uspeh.my/8367/video.m3u8?token=JNbLLwxquHVfzGHP
 #EXTINF:-1 tvg-name="KHL Prime HD" group-title="🏒 Спорт Хоккей",KHL Prime HD
@@ -201,8 +197,10 @@ https://amg17560-fcb-amg17560c1-rakuten-uk-4891.playouts.now.amagi.tv/playlist/a
 https://sportsgrid-tribal.amagi.tv/playlist1080p.m3u8
 #EXTINF:-1 tvg-name="UFC Network" group-title="🔒 Спорт VPN",UFC Network
 https://linear-893.frequency.stream/dist/xumo/893/hls/master/playlist.m3u8
-#EXTINF:-1 tvg-name="BBC News" tvg-id="BBCNews.uk@NorthAmerica" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BBC_NEWS/images/LOGO_HD/image.png" tvg-name="BBC News" group-title="🌍 Международные новости",BBC News
-http://23.237.104.106:8080/USA_BBC_NEWS/index.m3u8
+#EXTINF:-1 tvg-name="Fox Sports News" tvg-id="FoxSportsNews.au@SD" tvg-logo="https://i.imgur.com/FhMQrJk.png" group-title="🔒 Спорт VPN",Fox Sports News
+https://skynewsau-live-premium.akamaized.net/hls/live/2105307/foxsportsnews/live_1080p.m3u8
+#EXTINF:-1 tvg-name="BBC News Europe" tvg-id="BBCNews.uk@Europe" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_BBC_NEWS/images/LOGO_HD/image.png" group-title="🌍 Международные новости",BBC News Europe
+https://dash2.antik.sk/live/test_bbc_world/playlist.m3u8
 #EXTINF:-1 tvg-name="GB News" tvg-id="GBNews.uk@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/3/35/GB_News_Logo.svg/960px-GB_News_Logo.svg.png" group-title="🌍 Международные новости",GB News
 https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8
 #EXTINF:-1 tvg-name="Sky News" tvg-id="SkyNews.ie@SD" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1404.png" group-title="🌍 Международные новости",Sky News
@@ -223,40 +221,64 @@ https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8
 #EXTINF:-1 tvg-name="TRT World" tvg-id="TRTWorld.tr@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png" tvg-name="TRT World" group-title="🌍 Международные новости",TRT World
 https://mumbai-edge.smartplaytv.in/TRTWorld/index.m3u8
-#EXTINF:-1 tvg-name="TV BRICS Russian" tvg-id="TVBRICSRussian.ru@SD" tvg-logo="https://i.imgur.com/vLpm8tN.png" tvg-name="TV BRICS Russian" group-title="🌍 Международные новости",TV BRICS Russian
-http://185.23.80.23:8080/TVBRICS/index.m3u8
 #EXTINF:-1 tvg-name="CBS News" tvg-id="CBSNews247.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png" tvg-name="CBS News" group-title="🌍 Международные новости",CBS News
 https://jmp2.uk/plu-6350fdd266e9ea0007bedec5.m3u8
 #EXTINF:-1 tvg-name="ABC News" tvg-id="ABCNews.au" tvg-logo="https://i.imgur.com/BrW7gk8.png" tvg-name="ABC News" group-title="🌍 Международные новости",ABC News
 https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
-#EXTINF:-1 tvg-name="BBC Earth" tvg-id="BBCEarth.uk@US" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" tvg-name="BBC Earth" group-title="💎 Документальные Премиум",BBC Earth
+#EXTINF:-1 tvg-name="BBC Earth" tvg-id="BBCEarth.uk@US" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7e/BBC_Earth_2023.svg" tvg-name="BBC Earth" group-title="🌿 Природа Премиум",BBC Earth
 https://amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearthaall-vizious/playlist.m3u8
-#EXTINF:-1 tvg-name="History Hit" tvg-id="HistoryHit.uk@SD" tvg-logo="https://i.imgur.com/ulHoqlP.png" tvg-name="History Hit" group-title="💎 Документальные Премиум",History Hit
-https://lds-timeline-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-name="History Asia" tvg-id="HistoryAsia.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" tvg-name="History Asia" group-title="💎 Документальные Премиум",History Asia
-https://freem3u.xyz/api/live/play.m3u8?vid=9856
-#EXTINF:-1 tvg-name="Top Gear" tvg-id="TopGear.uk@SD" tvg-logo="https://i.imgur.com/S6Su6QH.png" tvg-name="Top Gear" group-title="💎 Документальные Премиум",Top Gear
-https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8
-#EXTINF:-1 tvg-name="Adventure Earth" tvg-id="AdventureEarth.de@SD" tvg-logo="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/icon-white/adventureearth_white.png" tvg-name="Adventure Earth" group-title="💎 Документальные Премиум",Adventure Earth
+#EXTINF:-1 tvg-name="Adventure Earth" tvg-id="AdventureEarth.de@SD" tvg-logo="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/icon-white/adventureearth_white.png" tvg-name="Adventure Earth" group-title="🌿 Природа Премиум",Adventure Earth
 https://a57e9c69976649b582a8d7604c00e69a.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AdventureEarth/playlist.m3u8
-#EXTINF:-1 tvg-name="Backstage" tvg-id="Backstage.us@SD" tvg-logo="https://i.imgur.com/qcTNvNU.png" tvg-name="Backstage" group-title="💎 Документальные Премиум",Backstage
-https://d2ah48mnofquik.cloudfront.net/Backstage.m3u8
-#EXTINF:-1 tvg-name="Autentic History" tvg-id="AutenticHistory.de@SD" tvg-logo="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/icon-white/autentichistory_white.png" tvg-name="Autentic History" group-title="💎 Документальные Премиум",Autentic History
+#EXTINF:-1 tvg-name="INWILD (UK)" tvg-name="INWILD (UK)" group-title="🌿 Природа Премиум",INWILD (UK)
+https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-name="Love The Planet (UK)" tvg-name="Love The Planet (UK)" group-title="🌿 Природа Премиум",Love The Planet (UK)
+https://amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk-apopw.amagi.tv/playlist/amg01821-lovetvchannels-lovetheplanetuksamsung-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-name="WaterBear (UK)" tvg-name="WaterBear (UK)" group-title="🌿 Природа Премиум",WaterBear (UK)
+https://amg01415-waterbearnetwor-waterbear-samsunguk-1h0y8.amagi.tv/playlist/amg01415-waterbearnetwor-waterbear-samsunguk/playlist.m3u8
+#EXTINF:-1 tvg-name="Love Pets (EMEA)" tvg-name="Love Pets (EMEA)" group-title="🌿 Природа Премиум",Love Pets (EMEA)
+https://amg01576-blueskyeenterta-lovepetsemea-samsungse-ctamh.amagi.tv/playlist/amg01576-blueskyeenterta-lovepetsemea-samsungse/playlist.m3u8
+#EXTINF:-1 tvg-name="NatureTime AU (1080p)" tvg-id="NatureTime.ca@AU" tvg-logo="https://i.imgur.com/72JmyjM.png" tvg-name="NatureTime AU (1080p)" group-title="🌿 Природа Премиум",NatureTime AU (1080p)
+https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8
+#EXTINF:-1 tvg-name="NatureTime UK (1080p)" tvg-id="NatureTime.ca@UK" tvg-logo="https://i.imgur.com/72JmyjM.png" tvg-name="NatureTime UK (1080p)" group-title="🌿 Природа Премиум",NatureTime UK (1080p)
+https://amg01515-amg01515c43-samsung-gb-9038.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-name="Love Nature (US Pluto)" tvg-name="Love Nature (US Pluto)" group-title="🌿 Природа Премиум",Love Nature (US Pluto)
+https://jmp2.uk/plu-66df8a29b25d2b0008fc5fe0.m3u8
+#EXTINF:-1 tvg-name="Pluto TV Animals (US)" tvg-name="Pluto TV Animals (US)" group-title="🌿 Природа Премиум",Pluto TV Animals (US)
+https://jmp2.uk/plu-5d767ae7b456c8cf265ce922.m3u8
+#EXTINF:-1 tvg-name="Atlas (480p)" tvg-id="Atlas.us@SD" tvg-logo="https://whiplash.cc/assets/img/channels/atlas.png" tvg-name="Atlas (480p)" group-title="🌿 Природа Премиум",Atlas (480p)
+https://cdn.whiplash.cc/whiplash-atlas/index.m3u8
+#EXTINF:-1 tvg-name="History Hit" tvg-id="HistoryHit.uk@SD" tvg-logo="https://i.imgur.com/ulHoqlP.png" tvg-name="History Hit" group-title="📜 История Премиум",History Hit
+https://lds-timeline-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-name="History Asia" tvg-id="HistoryAsia.us@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/History_%282021%29.svg/500px-History_%282021%29.svg.png" tvg-name="History Asia" group-title="📜 История Премиум",History Asia
+https://freem3u.xyz/api/live/play.m3u8?vid=9856
+#EXTINF:-1 tvg-name="Autentic History" tvg-id="AutenticHistory.de@SD" tvg-logo="https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/icon-white/autentichistory_white.png" tvg-name="Autentic History" group-title="📜 История Премиум",Autentic History
 https://9e754fa707344ccca6d84955c8fcaf36.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RlaxxTV-eu_AutenticHistory/playlist.m3u8
-#EXTINF:-1 tvg-name="Bloomberg Originals" tvg-id="BloombergOriginals.us@US" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" tvg-name="Bloomberg Originals" group-title="💎 Документальные Премиум",Bloomberg Originals
+#EXTINF:-1 tvg-name="Bloomberg Originals" tvg-id="BloombergOriginals.us@US" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" tvg-name="Bloomberg Originals" group-title="🕵️ Документальное Премиум",Bloomberg Originals
 https://bloomberg.com/media-manifest/streams/qt.m3u8
-#EXTINF:-1 tvg-name="BritBox Mysteries" tvg-id="BritBoxMysteries.us@SD" tvg-logo="https://i.imgur.com/PJdzoLN.png" tvg-name="BritBox Mysteries" group-title="💎 Документальные Премиум",BritBox Mysteries
+#EXTINF:-1 tvg-name="BritBox Mysteries" tvg-id="BritBoxMysteries.us@SD" tvg-logo="https://i.imgur.com/PJdzoLN.png" tvg-name="BritBox Mysteries" group-title="🕵️ Документальное Премиум",BritBox Mysteries
 https://linear-796.frequency.stream/mt/vizio/796/hls/master/playlist.m3u8
-#EXTINF:-1 tvg-name="CGTN Documentary" tvg-id="CGTNDocumentary.cn@SD" tvg-logo="https://i.imgur.com/JHv0WxM.png" tvg-name="CGTN Documentary" group-title="💎 Документальные Премиум",CGTN Documentary
+#EXTINF:-1 tvg-name="CGTN Documentary" tvg-id="CGTNDocumentary.cn@SD" tvg-logo="https://i.imgur.com/JHv0WxM.png" tvg-name="CGTN Documentary" group-title="🕵️ Документальное Премиум",CGTN Documentary
 https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8
-#EXTINF:-1 tvg-name="Court TV" tvg-id="CourtTV.us@SD" tvg-logo="https://i.imgur.com/jOKA735.png" group-title="💎 Документальные Премиум",Court TV
+#EXTINF:-1 tvg-name="Court TV" tvg-id="CourtTV.us@SD" tvg-logo="https://i.imgur.com/jOKA735.png" tvg-name="Court TV" group-title="🕵️ Документальное Премиум",Court TV
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8
-#EXTINF:-1 tvg-name="Dateline 24/7" tvg-id="Dateline247.us@SD" tvg-logo="https://i.imgur.com/8mAJuut.png" group-title="💎 Документальные Премиум",Dateline 24/7
+#EXTINF:-1 tvg-name="Dateline 24/7" tvg-id="Dateline247.us@SD" tvg-logo="https://i.imgur.com/8mAJuut.png" tvg-name="Dateline 24/7" group-title="🕵️ Документальное Премиум",Dateline 24/7
 https://d1si3n1st4nkgb.cloudfront.net/10502/88896029/hls/master.m3u8?ads.xumo_channelId=88896029
-#EXTINF:-1 tvg-name="Deadly Women" tvg-id="DeadlyWomen.us@UK" tvg-logo="https://i.imgur.com/dDVZ5Vd.png" group-title="💎 Документальные Премиум",Deadly Women
+#EXTINF:-1 tvg-name="Deadly Women" tvg-id="DeadlyWomen.us@UK" tvg-logo="https://i.imgur.com/dDVZ5Vd.png" tvg-name="Deadly Women" group-title="🕵️ Документальное Премиум",Deadly Women
 https://d1mgh147xpmgs8.cloudfront.net/DeadlyWomen_GB.m3u8
-#EXTINF:-1 tvg-name="AMEDIA Premium HD" group-title="💎 Документальные Премиум",AMEDIA Premium HD
+#EXTINF:-1 tvg-name="The Nest (US)" tvg-name="The Nest (US)" group-title="🕵️ Документальное Премиум",The Nest (US)
+https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
+#EXTINF:-1 tvg-name="Unidentified (US)" tvg-name="Unidentified (US)" group-title="🕵️ Документальное Премиум",Unidentified (US)
+https://d3ify425qsio2d.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-name="Get.factual (US)" tvg-name="Get.factual (US)" group-title="🕵️ Документальное Премиум",Get.factual (US)
+https://d1nhni5l2n8hjt.cloudfront.net/gf.m3u8
+#EXTINF:-1 tvg-name="Smithsonian Channel Pluto TV (US)" tvg-name="Smithsonian Channel Pluto TV (US)" group-title="🕵️ Документальное Премиум",Smithsonian Channel Pluto TV (US)
+https://jmp2.uk/plu-6298bd10d88ef000073f16b7.m3u8
+#EXTINF:-1 tvg-name="Top Gear" tvg-id="TopGear.uk@SD" tvg-logo="https://i.imgur.com/S6Su6QH.png" tvg-name="Top Gear" group-title="🕵️ Документальное Премиум",Top Gear
+https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8
+#EXTINF:-1 tvg-name="AMEDIA Premium HD" tvg-name="AMEDIA Premium HD" group-title="🕵️ Документальное Премиум",AMEDIA Premium HD
 https://live.uspeh.my/8215/video.m3u8?token=JNbLLwxquHVfzGHP&type=ott
+#EXTINF:-1 tvg-name="Reelz Famous & Infamous (US)" tvg-name="Reelz Famous & Infamous (US)" group-title="🚔 Police Премиум",Reelz Famous & Infamous (US)
+https://linear-190.frequency.stream/mt/vizio/190/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-name="BRAZZERS" group-title="🍓 Клубничка +18",BRAZZERS
 http://193.239.187.102/BRAZZERS/index.m3u8
 #EXTINF:-1 tvg-name="EroXXX_HD" group-title="🍓 Клубничка +18",EroXXX_HD
